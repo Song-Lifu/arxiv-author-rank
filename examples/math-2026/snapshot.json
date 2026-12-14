@@ -1,0 +1,285 @@
+{
+  "cat": [
+    "math.*"
+  ],
+  "start": "2026-09-01",
+  "end": "2026-12-14",
+  "keyword": [],
+  "aliases": false,
+  "checks": [
+    "周分片 33,371 条，交界补查新增 3 条。",
+    "math.* 分片唯一 ID 共 33,374 个，与全期 API 总数一致。逐页起点、条数、首次提交日期、分类和跨页重复检查通过。",
+    "官方 32 个数学分类显式 OR 查询（沿用所选别名策略）返回 33,374 条。"
+  ],
+  "pages": [
+    {
+      "query": "cat:math.* AND submittedDate:[202609010000 TO 202609072359]",
+      "start": 0,
+      "total": 1818,
+      "rows": 1500,
+      "file": "e08d3ef1c0606211f731ee7e8dc3134bc0f4764298109a23d0d8bd8fff46f5ac.xml.gz",
+      "updated": "2026-12-14T09:41:58Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609010000 TO 202609072359]",
+      "start": 1500,
+      "total": 1818,
+      "rows": 318,
+      "file": "e218ed04b85574eb48f86b499b7084261efa5b99bdbd8e6f67471b5ce1dec254.xml.gz",
+      "updated": "2026-12-14T09:42:03Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609080000 TO 202609142359]",
+      "start": 0,
+      "total": 2213,
+      "rows": 1500,
+      "file": "8c565b46ff50e55e1e9b443bd875b1842196bc3d115e89d4508e79e781ca67ff.xml.gz",
+      "updated": "2026-12-14T09:42:07Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609080000 TO 202609142359]",
+      "start": 1500,
+      "total": 2213,
+      "rows": 713,
+      "file": "2ef6805f6b6105968cfd17cc0fa664c8c94ec709420c8a7ea6eb3958d41e232b.xml.gz",
+      "updated": "2026-12-14T09:42:12Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609150000 TO 202609212359]",
+      "start": 0,
+      "total": 2169,
+      "rows": 1500,
+      "file": "1b5806d702858141a2b1f603a546fdcf5f16fabd604929d81a3ac2ae36008ace.xml.gz",
+      "updated": "2026-12-14T09:42:18Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609150000 TO 202609212359]",
+      "start": 1500,
+      "total": 2169,
+      "rows": 669,
+      "file": "9a21a795a4326363336db363b4da6cd049003d53c410030be52bf5c3b7d29807.xml.gz",
+      "updated": "2026-12-14T09:42:23Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609220000 TO 202609282359]",
+      "start": 0,
+      "total": 2265,
+      "rows": 1500,
+      "file": "4ee26a7c92c4f13b7271e40226e78fedc51e47263a1d6269d3b83a99151c1f26.xml.gz",
+      "updated": "2026-12-14T09:42:28Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609220000 TO 202609282359]",
+      "start": 1500,
+      "total": 2265,
+      "rows": 765,
+      "file": "f5d9730987aec24112cb8f25cdedcc148e6fce220041045e3be999887f90a407.xml.gz",
+      "updated": "2026-12-14T09:42:33Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609290000 TO 202610052359]",
+      "start": 0,
+      "total": 2262,
+      "rows": 1500,
+      "file": "4d7148b937746420af1d667a044d1f3d9b19ae0cabd9115d2b259d4782c3149f.xml.gz",
+      "updated": "2026-12-14T09:42:38Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609290000 TO 202610052359]",
+      "start": 1500,
+      "total": 2262,
+      "rows": 762,
+      "file": "73200bf28acf2f1474a7924919786e2a244ebcacccf73848c59158218cd8504c.xml.gz",
+      "updated": "2026-12-14T09:42:44Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610060000 TO 202610122359]",
+      "start": 0,
+      "total": 2393,
+      "rows": 1500,
+      "file": "333120b37a2b00f3e0a4c4320d33b918b5165d822be4b6c75e41c57c017febb1.xml.gz",
+      "updated": "2026-12-14T09:42:49Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610060000 TO 202610122359]",
+      "start": 1500,
+      "total": 2393,
+      "rows": 893,
+      "file": "c9b6e50497707327e3b859bae69f2d2f30ea00570037642b1e1ed0d8ac4c6625.xml.gz",
+      "updated": "2026-12-14T09:42:54Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610130000 TO 202610192359]",
+      "start": 0,
+      "total": 2238,
+      "rows": 1500,
+      "file": "172e7a9c012a58ad437750271842e5972234192e37adfc1440c733f8bd90333a.xml.gz",
+      "updated": "2026-12-14T09:42:59Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610130000 TO 202610192359]",
+      "start": 1500,
+      "total": 2238,
+      "rows": 738,
+      "file": "19898acaacd4c974bae4af36d74293bd6a297269030d912357c49e029ca255a5.xml.gz",
+      "updated": "2026-12-14T09:43:04Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610200000 TO 202610262359]",
+      "start": 0,
+      "total": 2165,
+      "rows": 1500,
+      "file": "dc77aac39fcbbabfaccf14ba5ac003b95a55bbd4f8ea8482d8a830f2f2ddeb63.xml.gz",
+      "updated": "2026-12-14T09:43:09Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610200000 TO 202610262359]",
+      "start": 1500,
+      "total": 2165,
+      "rows": 665,
+      "file": "ebe6219cf44a5be068d78196732f9220513b50da7adc760b0363aeccede88b68.xml.gz",
+      "updated": "2026-12-14T09:43:14Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610270000 TO 202611022359]",
+      "start": 0,
+      "total": 2534,
+      "rows": 1500,
+      "file": "22842deecbbe33eb238e83632ef02bf710a6772f9dc4b627b7f96ea83fd4ef40.xml.gz",
+      "updated": "2026-12-14T09:43:19Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202610270000 TO 202611022359]",
+      "start": 1500,
+      "total": 2534,
+      "rows": 1034,
+      "file": "78042e998ccd9273fbde577ac8d3c0877938811724f877be72c5dc1355a555da.xml.gz",
+      "updated": "2026-12-14T09:43:25Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611030000 TO 202611092359]",
+      "start": 0,
+      "total": 2111,
+      "rows": 1500,
+      "file": "6ff1dab666395b4c4772935bace528dbeafa2f30ee8de73ae3d547988362fa5f.xml.gz",
+      "updated": "2026-12-14T09:43:30Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611030000 TO 202611092359]",
+      "start": 1500,
+      "total": 2111,
+      "rows": 611,
+      "file": "46f994a6bd75179eb6dbfe3ba8e46b89512d004c404e03ca52f64c431bc8e92b.xml.gz",
+      "updated": "2026-12-14T09:43:35Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611100000 TO 202611162359]",
+      "start": 0,
+      "total": 2135,
+      "rows": 1500,
+      "file": "4685305c1d2ec937e4682eda0713d32faa66946423f1ab8b6491c9e95bb67cfa.xml.gz",
+      "updated": "2026-12-14T09:43:40Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611100000 TO 202611162359]",
+      "start": 1500,
+      "total": 2135,
+      "rows": 635,
+      "file": "de1dcd44f31d110e7286b3d4b56d68c43629fae05907d3e555a6256ab63ea76a.xml.gz",
+      "updated": "2026-12-14T09:43:45Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611170000 TO 202611232359]",
+      "start": 0,
+      "total": 2214,
+      "rows": 1500,
+      "file": "1bd1709565f7274b1a41475727df601ca6b39706681a5c51ee3ee725c58b6dcd.xml.gz",
+      "updated": "2026-12-14T09:43:50Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611170000 TO 202611232359]",
+      "start": 1500,
+      "total": 2214,
+      "rows": 714,
+      "file": "2439df1752b67726ad8d41ce48751683db3c750edb8caed88213a9c6c8524071.xml.gz",
+      "updated": "2026-12-14T09:43:58Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611240000 TO 202611302359]",
+      "start": 0,
+      "total": 2693,
+      "rows": 1500,
+      "file": "a942d0d5f1604e33453bde658046f7f31a441123aa710165714dee22ffe3e7f2.xml.gz",
+      "updated": "2026-12-14T09:44:03Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202611240000 TO 202611302359]",
+      "start": 1500,
+      "total": 2693,
+      "rows": 1193,
+      "file": "2c1c3b7edd483b29e4c46bf8dea1d2ad452ed6b450a648d5ea952141303ffda9.xml.gz",
+      "updated": "2026-12-14T09:44:08Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202612010000 TO 202612072359]",
+      "start": 0,
+      "total": 2645,
+      "rows": 1500,
+      "file": "157fe3f7342b0ef12e9894b5185134f567fab6e4a0de3e522c442ee12be41416.xml.gz",
+      "updated": "2026-12-14T09:44:15Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202612010000 TO 202612072359]",
+      "start": 1500,
+      "total": 2645,
+      "rows": 1145,
+      "file": "23e290a3920909aac64bd850562fbdefe27b9a37a8983165d8fff7f8f503035d.xml.gz",
+      "updated": "2026-12-14T09:44:20Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202612080000 TO 202612142359]",
+      "start": 0,
+      "total": 1516,
+      "rows": 1500,
+      "file": "11c5b233f24f248e576ba2ff7bf684aca7078da80ef0f076fbd59526213482c9.xml.gz",
+      "updated": "2026-12-14T09:44:25Z"
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202612080000 TO 202612142359]",
+      "start": 1500,
+      "total": 1516,
+      "rows": 16,
+      "file": "203dfe83585e2c294ebdd7014674a26a7ff8392434e4d7a2e0cd21845372ce77.xml.gz",
+      "updated": "2026-12-14T09:44:30Z"
+    },
+    {
+      "query": "(cat:math.*) AND (submittedDate:[202609072359 TO 202609080000] OR submittedDate:[202609142359 TO 202609150000] OR submittedDate:[202609212359 TO 202609220000] OR submittedDate:[202609282359 TO 202609290000] OR submittedDate:[202610052359 TO 202610060000] OR submittedDate:[202610122359 TO 202610130000] OR submittedDate:[202610192359 TO 202610200000] OR submittedDate:[202610262359 TO 202610270000] OR submittedDate:[202611022359 TO 202611030000] OR submittedDate:[202611092359 TO 202611100000] OR submittedDate:[202611162359 TO 202611170000] OR submittedDate:[202611232359 TO 202611240000] OR submittedDate:[202611302359 TO 202612010000] OR submittedDate:[202612072359 TO 202612080000] OR submittedDate:[202612142359 TO 202612150000])",
+      "start": 0,
+      "total": 3,
+      "rows": 3,
+      "file": "5adc50a99c5e653e3102c8e834c79e6d9c686e12d35eee6e38fd5e09440e8984.xml.gz",
+      "updated": "2026-12-14T09:45:57Z",
+      "boundary": true
+    },
+    {
+      "query": "cat:math.* AND submittedDate:[202609010000 TO 202612142359]",
+      "start": 0,
+      "total": 33374,
+      "rows": 1,
+      "file": "8e70273c648dd14182ea3f3948b9a2269df95c8597048ecf5bf36bbb6569755f.xml.gz",
+      "updated": "2026-12-14T09:44:33Z",
+      "probe": true
+    },
+    {
+      "query": "(cat:math.AC OR cat:math.AG OR cat:math.AP OR cat:math.AT OR cat:math.CA OR cat:math.CO OR cat:math.CT OR cat:math.CV OR cat:math.DG OR cat:math.DS OR cat:math.FA OR cat:math.GM OR cat:math.GN OR cat:math.GR OR cat:math.GT OR cat:math.HO OR cat:math.IT OR cat:math.KT OR cat:math.LO OR cat:math.MG OR cat:math.MP OR cat:math.NA OR cat:math.NT OR cat:math.OA OR cat:math.OC OR cat:math.PR OR cat:math.QA OR cat:math.RA OR cat:math.RT OR cat:math.SG OR cat:math.SP OR cat:math.ST) AND submittedDate:[202609010000 TO 202612142359]",
+      "start": 0,
+      "total": 33374,
+      "rows": 1,
+      "file": "1bb709b96ab6e80b37c3fdee81a599f5890d35bec106f3475ed42b25936dbbf0.xml.gz",
+      "updated": "2026-12-14T09:44:37Z",
+      "probe": true
+    }
+  ],
+  "count": 33374,
+  "sha256": "7a1e2b8f572a645a5cd50a14cf397735142e5ab26650b9f87a87e8f59505bf00"
+}

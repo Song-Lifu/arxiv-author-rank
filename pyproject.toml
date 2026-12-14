@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arxiv-author-rank"
+version = "0.1.0"
+description = "Reproducible arXiv rankings by author name and reviewed institution"
+requires-python = ">=3.11"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+arxiv-rank = "arxiv_rank.__main__:main"
+
+[tool.setuptools]
+packages = ["arxiv_rank"]

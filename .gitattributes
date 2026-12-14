@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.md text eol=lf
+*.gz binary
+*.csv -text whitespace=cr-at-eol

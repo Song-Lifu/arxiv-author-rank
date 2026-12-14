@@ -1,0 +1,15 @@
+/cache/
+/runs/
+*.pdf
+*.xml.gz
+*.tmp
+*.log
+.env*
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.DS_Store
