@@ -54,7 +54,7 @@ def by_institution(out, index, meta, n, review):
     missing = required - reviewed
     if missing:
         raise ValueError(
-            f"{len(missing)} bylines still need review. Run prepare with --min-count {cutoff} and --review {review}."
+            f"{len(missing)} bylines still need review. Run prepare with --top {n} and --review {review}."
         )
     out.mkdir(exist_ok=True, parents=True)
     month_keys = months(meta)
@@ -154,4 +154,19 @@ def by_institution(out, index, meta, n, review):
 标注覆盖 {len(set(k for k, i in reviewed))} 个署名、{len(set(i for k, i in reviewed))} 篇论文。共 {len(reviewed)} 个署名与论文组合，{len(unknown)} 个机构未知，未参与计数。已覆盖所有原始篇数达到 {cutoff} 的署名。同一篇多个机构分别计入各组，不能跨机构相加。
 
 其余同名待定论文可能改变名次。见 unknown.csv 与 all_pairs.csv 的篇数上界。"""
+    if len(ranking) >= n:
+        notes += f"\n\n## 第 {n} 个位置的入榜边界\n\n按已标注记录为 {cutoff} 篇。"
+        risks = []
+        for pair, ps in pairs.items():
+            possible = len(ps) + pending[pair[0]]
+            if len(ps) < cutoff <= possible:
+                risks.append(
+                    f"{' / '.join(labels[pair])}（已计 {len(ps)}，上界 {possible}）"
+                )
+        if risks:
+            notes += "若未知记录补齐，以下组合可能达到当前边界。\n\n" + "\n".join(
+                "- " + r for r in sorted(risks)
+            )
+        if any(v >= cutoff for v in pending.values()):
+            notes += "\n\n部分姓名仅凭未知记录就可能形成新的入榜组合。"
     export(out, index, meta, rows, details, institution=True, notes=notes)

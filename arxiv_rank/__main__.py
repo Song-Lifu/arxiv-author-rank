@@ -47,7 +47,13 @@ def main():
     prep.add_argument(
         "--pdf-cache", type=Path, help="Download PDFs and suggest text to inspect"
     )
-    prep.add_argument("--min-count", type=positive, required=True)
+    selection = prep.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--min-count", type=positive)
+    selection.add_argument(
+        "--top",
+        type=positive,
+        help="Compute the next review threshold from the candidate pool",
+    )
     for p in [rank, prep]:
         p.add_argument("snapshot", type=Path)
         p.add_argument(
@@ -85,7 +91,7 @@ def main():
         else:
             index, meta = load(a.snapshot)
             if a.action == "prepare":
-                prepare(index, a.out, a.min_count, a.review, a.pdf_cache)
+                prepare(index, a.out, a.min_count, a.review, a.pdf_cache, top_n=a.top)
             elif a.review:
                 by_institution(a.out, index, meta, a.top, a.review)
             else:

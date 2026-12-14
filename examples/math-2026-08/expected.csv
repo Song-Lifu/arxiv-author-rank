@@ -1,0 +1,24 @@
+﻿Rank,Author,Institution,Paper Count,Fractional Count,Single-author Papers,Average Coauthors,Main Categories,2026-08,2026-09,2026-10,2026-11,2026-12,Identity Status
+1,Juncheng Wei,香港中文大学,59,19.266667,0,2.390,"math.AP, math.DG, math.NT",9,9,19,12,10,含大模型辅助标注
+2,Kefeng Liu,重庆理工大学,37,15.833333,0,1.459,"math.DG, math.AG, math.CV",0,1,9,16,11,含大模型辅助标注
+3,Yong Yang,得克萨斯州立大学,29,17.283333,9,1.172,"math.GR, math.RT, math.NT",5,7,3,8,6,含大模型辅助标注，同名另有 1 篇待定
+4,Alexander Gasnikov,Innopolis University,28,7.338095,0,3.429,math.OC,2,9,11,6,0,含大模型辅助标注
+4,Jinghao Huang,哈尔滨工业大学,28,11.000000,1,1.857,"math.FA, math.OA",9,3,6,8,2,含大模型辅助标注，同名另有 1 篇待定
+6,Dachun Yang,北京师范大学,26,6.583333,0,3.154,"math.CA, math.FA, math.AP",9,4,6,5,2,含大模型辅助标注
+7,Cong Fang,北京大学,24,3.611111,0,6.500,math.OC,0,12,10,1,1,含大模型辅助标注
+7,Matthew J. Colbrook,剑桥大学,24,13.083333,4,1.083,"math.NA, math.SP, math.AP",4,7,5,5,3,含大模型辅助标注
+7,Wen Yuan,北京师范大学,24,6.000000,0,3.208,"math.CA, math.FA, math.AP",9,4,5,4,2,含大模型辅助标注
+10,Hongyu Liu,香港城市大学,23,7.250000,0,2.348,"math.AP, math.CA, math.NA",8,8,4,2,1,含大模型辅助标注
+10,Wendao Wu,北京大学,23,3.277778,0,6.696,math.OC,0,12,10,1,0,含大模型辅助标注
+10,Wenming Zou,清华大学,23,9.283333,0,1.652,"math.AP, math.CA, math.SP",0,3,10,9,1,含大模型辅助标注，同名另有 2 篇待定
+10,Xiang Fang,阳明交通大学,23,7.483333,0,2.391,"math.FA, math.PR, math.CV",4,4,6,6,3,含大模型辅助标注
+10,Zhouchen Lin,北京大学,23,3.111111,0,6.739,math.OC,0,13,9,1,0,含大模型辅助标注
+15,Chenheng Zhang,北京大学,22,2.777778,0,6.955,math.OC,0,12,9,1,0,含大模型辅助标注
+15,Haihan Zhang,北京大学,22,2.777778,0,6.955,math.OC,0,12,9,1,0,含大模型辅助标注
+15,Haoxuan Li,北京大学,22,2.777778,0,6.955,math.OC,0,12,9,1,0,含大模型辅助标注
+18,Anar Akhmedov,明尼苏达大学,21,11.583333,5,1.238,"math.GT, math.SG, math.AG",0,6,5,4,6,含大模型辅助标注，同名另有 2 篇待定
+18,Chunyuan Zheng,北京大学,21,2.611111,0,7.048,math.OC,0,11,9,1,0,含大模型辅助标注
+18,Huaiqing Zuo,清华大学,21,8.916667,0,1.524,"math.AG, math.AC, math.NT",1,3,7,9,1,含大模型辅助标注，同名另有 1 篇待定
+18,Ji Li,麦考瑞大学,21,6.066667,0,2.667,"math.CA, math.AP, math.AG",4,4,4,8,1,含大模型辅助标注
+18,Qi Liu,安庆师范大学,21,7.566667,0,2.095,"math.FA, math.AP, math.OA",4,4,3,8,2,含大模型辅助标注
+18,Saeed Tafazolian,坎皮纳斯州立大学,21,15.000000,10,0.667,"math.AG, math.NT",1,7,6,6,1,含大模型辅助标注

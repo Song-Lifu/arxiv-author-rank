@@ -64,3 +64,17 @@ class Workflow(unittest.TestCase):
         (self.out / "papers.jsonl.gz").write_bytes(b"incomplete")
         with self.assertRaisesRegex(ValueError, "checksum"):
             load(self.out)
+
+    def test_august_replay_and_cutoff(self):
+        folder = EXAMPLE.parent / "math-2026-08"
+        index, meta = load(folder)
+        with redirect_stdout(io.StringIO()):
+            by_institution(self.out, index, meta, 20, folder / "reviewed.csv")
+        self.assertEqual(
+            (self.out / "author_ranking.csv").read_bytes(),
+            (folder / "expected.csv").read_bytes(),
+        )
+        report = (self.out / "summary.md").read_text(encoding="utf8")
+        self.assertIn("Shing-Tung Yau / 清华大学", report)
+        with (self.out / "top_authors_papers.csv").open(encoding="utf-8-sig") as f:
+            self.assertEqual(len(list(csv.DictReader(f))), 586)

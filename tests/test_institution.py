@@ -24,3 +24,21 @@ class TestInstitution(TestCase):
         self.assertEqual(set(pairs["li", "b"]), {"1"})
         self.assertEqual(len(checked), 3)
         self.assertEqual(unknown, {("li", "3")})
+
+    def test_review_expands_after_a_split_and_preserves_ties(self):
+        from arxiv_rank.review import next_threshold
+
+        groups = {
+            k: [SimpleNamespace(id=str(i), version=1) for i in range(n)]
+            for k, n in [("a", 5), ("b", 4), ("c", 3), ("d", 3), ("e", 1)]
+        }
+        self.assertEqual(next_threshold(groups, {}, 2), 4)
+        prior = {
+            (k, p.id, 1): [{"Institution": ("A" if k == "a" else p.id)}]
+            for k in ["a", "b"]
+            for p in groups[k]
+        }
+        # Four different institutions each with one article. More names need review.
+        self.assertEqual(next_threshold(groups, prior, 2), 3)
+        prior.update({("b", p.id, 1): [{"Institution": "B"}] for p in groups["b"][:3]})
+        self.assertEqual(next_threshold(groups, prior, 2), 3)

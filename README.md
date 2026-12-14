@@ -1,12 +1,16 @@
 # arxiv-author-rank
 
+[![Tests](https://github.com/Song-Lifu/arxiv-author-rank/actions/workflows/test.yml/badge.svg)](https://github.com/Song-Lifu/arxiv-author-rank/actions/workflows/test.yml) · [MIT](LICENSE) · Python 3.11+
+
+[8 月起数学榜](examples/math-2026-08/summary.md) · [9 月起复现样例](examples/math-2026/README.md) · [反馈问题](https://github.com/Song-Lifu/arxiv-author-rank/issues)
+
 Compare arXiv publication counts by normalized name or by name and reviewed institution. Python 3.11+, standard library only. Run the example offline with the first command below.
 
 按学科、日期和关键词统计 arXiv 发文量。可先看署名榜，再按论文中的作者单位拆分同名署名。每个排名都能追溯到论文 ID 和计数明细。
 
 ## 机构标注来源与准确性
 
-**运行代码无需大模型或 API Key。** 数学样例中的机构对应表由 OpenAI 的大语言模型助手结合脚本和 PDF 文本判读生成，尚未经过独立人工复核。复现命令直接读取这张表，程序不会重新识别机构。705/718（98.19%）是样例中填有机构的署名与论文组合占比，机构归属准确率尚未测量。
+**运行代码无需大模型或 API Key。** 数学样例中的机构对应表由 OpenAI 的大语言模型助手结合脚本和 PDF 文本判读生成，尚未经过独立人工复核。复现命令直接读取这张表，程序不会重新识别机构。8 月样例的 825/838（98.45%）及 9 月样例的 705/718（98.19%）均为填有机构的署名与论文组合占比，机构归属准确率尚未测量。
 
 新领域的署名统计可以自动完成。机构榜需要有人核对原文，或使用外部工具辅助标注后再复核。尤其要检查同名、多单位、上下标错位及第 N 名附近的记录。程序只校验数据一致性、覆盖范围和计数，无法发现所有错误归属。
 
@@ -19,6 +23,12 @@ python -m arxiv_rank rank examples/math-2026 --review examples/math-2026/reviewe
 ```
 
 输出在 `runs/math/`。预期得到 20 行排名、473 条论文关联，第一行是 Juncheng Wei 与香港中文大学的 50 篇。查看[样例口径和数据来源](examples/math-2026/README.md)及[预期排名](examples/math-2026/expected.csv)。不带 `--review` 时按规范化署名统计。
+
+将起点前移至 8 月，另一个已归档的样例可复现 40,388 篇论文的机构榜。第 20 个位置有并列，共 23 行。
+
+```bash
+python -m arxiv_rank rank examples/math-2026-08 --review examples/math-2026-08/reviewed.csv --top 20 --out runs/aug
+```
 
 ## 换一个领域
 
@@ -41,7 +51,13 @@ python -m arxiv_rank rank runs/optimization --top 5 --out runs/optimization-top5
 
 ## 按姓名和机构统计新领域
 
-1. 从署名榜第 N 个位置的篇数开始核查。例如查询中有多个署名发文 3 篇，先准备至少 3 篇的候选表。
+1. 可以直接指定目标名次，让程序结合现有标注计算下一批候选范围。
+
+```bash
+python -m arxiv_rank prepare runs/nlp --top 3 --out runs/nlp-review
+```
+
+也可以手动指定最低发文量，与上面的自动方式任选其一。例如查询中有多个署名发文 3 篇，先准备至少 3 篇的候选表。
 
 ```bash
 python -m arxiv_rank prepare runs/nlp --min-count 3 --out runs/nlp-review
@@ -57,7 +73,7 @@ python -m arxiv_rank prepare runs/nlp --min-count 3 --out runs/nlp-review
 python -m arxiv_rank rank runs/nlp --review runs/nlp-review/review.csv --top 3 --out runs/nlp-institutions
 ```
 
-每组的篇数都不会超过同名署名的总篇数。如果当前第 N 名为 K 篇，所有原始篇数至少 K 的署名都要核查，包括并列。缺少核验时程序会停止并给出阈值。若已识别的组合不足 N 个，可以逐级降低阈值。下面的命令把阈值降到 2，复用已核查的姓名、论文 ID 和版本完全匹配的决定。换时间窗口时也可复用。
+每组的篇数都不会超过同名署名的总篇数。如果当前第 N 名为 K 篇，所有原始篇数至少 K 的署名都要核查，包括并列。缺少核验时程序会停止并给出阈值。可用同一个 `--top` 配合 `--review` 及新的输出目录继续核查，直到覆盖所有可能入榜的署名。下面的命令把阈值降到 2，复用已核查的姓名、论文 ID 和版本完全匹配的决定。换时间窗口时也可复用。
 
 ```bash
 python -m arxiv_rank prepare runs/nlp --min-count 2 --review runs/nlp-review/review.csv --out runs/nlp-review2

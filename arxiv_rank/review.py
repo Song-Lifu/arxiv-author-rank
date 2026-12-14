@@ -24,7 +24,33 @@ FIELDS = [
 ]
 
 
-def prepare(index, out, minimum, previous=None, pdfs=None):
+def next_threshold(groups, prior, n):
+    """Start at the raw cutoff. Expand only as far as current evidence requires."""
+    sizes = sorted((len(ps) for ps in groups.values()), reverse=True)
+    if not sizes:
+        return 1
+    raw = sizes[min(n, len(sizes)) - 1]
+    pairs = defaultdict(set)
+    unreviewed = []
+    for k, ps in groups.items():
+        missing = False
+        for p in ps:
+            known = prior.get((k, p.id, p.version), [])
+            if not known:
+                missing = True
+            for row in known:
+                if org := key(row["Institution"]):
+                    pairs[k, org].add(p.id)
+        if missing:
+            unreviewed.append(len(ps))
+    counts = sorted(map(len, pairs.values()), reverse=True)
+    floor = counts[n - 1] if len(counts) >= n else 1
+    # When institutions split a name, review the next frequency tier before
+    # committing to a much larger PDF download at the provisional cutoff.
+    return max(floor, min(raw, max(unreviewed, default=1)))
+
+
+def prepare(index, out, minimum, previous=None, pdfs=None, *, top_n=None):
     out.mkdir(parents=True, exist_ok=True)
     dest = out / "review.csv"
     if dest.exists():
@@ -38,6 +64,9 @@ def prepare(index, out, minimum, previous=None, pdfs=None):
             for r in csv.DictReader(f):
                 if r.get("Status", "checked").strip().lower() == "checked":
                     prior[key(r["Author"]), r["arXiv ID"], int(r["Version"])].append(r)
+    if top_n:
+        minimum = next_threshold(groups, prior, top_n)
+        print(f"Top {top_n}: reviewing names with at least {minimum} papers.")
     selected = []
     for k in sorted(groups, key=lambda k: (-len(groups[k]), k)):
         if len(groups[k]) < minimum:
