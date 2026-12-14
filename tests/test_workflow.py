@@ -28,8 +28,11 @@ class Workflow(unittest.TestCase):
             by_institution(
                 self.out, self.index, self.meta, 20, EXAMPLE / "reviewed.csv"
             )
+        report = (self.out / "summary.md").read_text(encoding="utf8")
+        self.assertIn("大模型辅助标注", report)
+        self.assertIn("标注覆盖率为 98.19%", report)
         expected = {
-            "author_ranking.csv": "2127ce5a5e24b3ac7051440957b47353f258f87bf3cbbf539b666c521553b1be",
+            "author_ranking.csv": "7322d332b704bbf2dd20afa83351d629626701a7551028bc99d51e1732fea972",
             "top_authors_papers.csv": "d981f491a71e541282ac43ed842b7982ecdf7a659b7e0daed3be09de2c00842b",
         }
         for name, digest in expected.items():
@@ -45,7 +48,9 @@ class Workflow(unittest.TestCase):
             rows = list(csv.DictReader(f))
         self.assertTrue(
             any(
-                r["Institution"] == "香港中文大学" and r["Status"] == "checked"
+                r["Institution"] == "香港中文大学"
+                and r["Status"] == "checked"
+                and r["Review method"] == "ai-assisted"
                 for r in rows
             )
         )

@@ -4,6 +4,12 @@ Compare arXiv publication counts by normalized name or by name and reviewed inst
 
 按学科、日期和关键词统计 arXiv 发文量。可先看署名榜，再按论文中的作者单位拆分同名署名。每个排名都能追溯到论文 ID 和计数明细。
 
+## 机构标注来源与准确性
+
+**运行代码无需大模型或 API Key。** 数学样例中的机构对应表由 OpenAI 的大语言模型助手结合脚本和 PDF 文本判读生成，尚未经过独立人工复核。复现命令直接读取这张表，程序不会重新识别机构。705/718（98.19%）是样例中填有机构的署名与论文组合占比，机构归属准确率尚未测量。
+
+新领域的署名统计可以自动完成。机构榜需要有人核对原文，或使用外部工具辅助标注后再复核。尤其要检查同名、多单位、上下标错位及第 N 名附近的记录。程序只校验数据一致性、覆盖范围和计数，无法发现所有错误归属。
+
 ## 一条命令复现数学榜
 
 下载并解压仓库，或用 Git 克隆。进入仓库根目录后执行以下命令，无需安装依赖、申请 API 密钥或下载 PDF。
@@ -43,7 +49,7 @@ python -m arxiv_rank prepare runs/nlp --min-count 3 --out runs/nlp-review
 
 如需辅助提取，安装 curl 和 Poppler 的 pdftotext，在上条命令运行前加上 `--pdf-cache cache/pdf`。工具只下载候选论文，从首页和末页附近提取带机构关键词的文本提示。PDF 下载遵循 [arXiv 批量指南](https://info.arxiv.org/help/bulk_data.html#play-nice)，每批最多四篇，批次之间暂停。PDF 不会自动上传到任何服务。
 
-2. 用 UTF-8 编辑 `runs/nlp-review/review.csv`，将 ID 列保留为文本。按作者顺序、上标、地址和邮箱逐篇确认。把统一后的学校或独立机构名填进 Institution，Status 从 pending 改为 checked。核查后仍无法确定时，机构留空并标 checked。未核查的保留 pending。Hints 仅供查找，不能证明归属。旧版可用，记录对应的 Evidence version 与 PDF 链接。同一作者有多个明确署名单位时复制一行，每行填一个。不要将致谢和当前通讯地址直接当作署名机构。
+2. 用 UTF-8 编辑 `runs/nlp-review/review.csv`，将 ID 列保留为文本。按作者顺序、上标、地址和邮箱逐篇确认。把统一后的学校或独立机构名填进 Institution，Status 从 pending 改为 checked。核查后仍无法确定时，机构留空并标 checked。未核查的保留 pending。Review method 列可填 manual（人工判读）、ai-assisted（大模型参与判读）或其他来源，复用记录时会保留。checked 仅表示该行已处理，不代表独立复核。Hints 仅供查找，不能证明归属。旧版可用，记录对应的 Evidence version 与 PDF 链接。同一作者有多个明确署名单位时复制一行，每行填一个。不要将致谢和当前通讯地址直接当作署名机构。
 
 3. 计算机构榜。这里以 Top 3 为例。
 

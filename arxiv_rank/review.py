@@ -20,6 +20,7 @@ FIELDS = [
     "PDF SHA256",
     "Status",
     "Hints",
+    "Review method",
 ]
 
 
@@ -61,7 +62,11 @@ def prepare(index, out, minimum, previous=None, pdfs=None):
         known = prior[key(name), p.id, p.version]
         if known:
             rows.extend(
-                [[r.get(k, "") for k in FIELDS[:7]] + ["checked", ""] for r in known]
+                [
+                    [r.get(k, "") for k in FIELDS[:7]]
+                    + ["checked", "", r.get("Review method", "")]
+                    for r in known
+                ]
             )
             continue
         v = p.version
@@ -103,6 +108,7 @@ def prepare(index, out, minimum, previous=None, pdfs=None):
                 digest,
                 "pending",
                 hints,
+                "",
             ]
         )
     write(dest, FIELDS, rows)

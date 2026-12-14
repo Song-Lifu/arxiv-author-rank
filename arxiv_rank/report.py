@@ -87,9 +87,9 @@ def export(out, index, meta, rows, details, *, institution=False, notes=""):
 
 共 {len(index):,} 篇，{len(names):,} 个规范化署名。最新命中 {last}。公开索引可能有公告延迟。姓名或姓名与机构组合均无法保证自然人唯一。
 
-{table(header, rows)}
-
 {notes}
+
+{table(header, rows)}
 
 ## 数据检查
 
