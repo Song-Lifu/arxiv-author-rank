@@ -6,32 +6,27 @@
 
 We treat authors with **the same name and affiliation** as one person in the ranking.
 
-## Where does an LLM help?
+## Quick start — rank the top 20 math authors
 
-**Every command runs without a model or an API key.** The judgment call is matching each author to the right affiliation in the paper. You can read the paper yourself or ask an external large language model (LLM) to help at that step.
-
-| Goal | What the tool does | Your part |
-| --- | --- | --- |
-| Reproduce a math ranking | Recalculate from archived metadata and affiliation labels | Run offline without downloading PDFs |
-| Explore a new field | Fetch arXiv metadata and rank names | Watch for shared names |
-| Separate authors who share a name | Select candidate papers and optionally download PDFs and extract clues | Check affiliations manually or with LLM assistance, fill in the sheet and rerank |
-
-There is no built-in LLM client. The tool never uploads PDFs. **An OpenAI LLM helped produce the math labels using scripts and extracted PDF text. They have had no independent human review.** Affiliations were recorded for 705/718 name–paper combinations (98.19%) in the September-start sample and 825/838 (98.45%) in the August-start sample. These percentages measure coverage. Accuracy has yet to be measured.
-
-## Reproduce and compare both rankings offline
-
-Clone or unzip the repository. Run the commands from its root with Python 3.11 or later. The examples use only the standard library.
+Clone or unzip the repository and run this command from its root with Python 3.11 or later. The included metadata and affiliation sheet let you reproduce the ranking offline.
 
 ```bash
-python -m arxiv_rank rank examples/math-2026 --top 20 --out runs/names
 python -m arxiv_rank rank examples/math-2026 --review examples/math-2026/reviewed.csv --top 20 --out runs/math
 ```
 
-Compare `runs/names/summary.md` and `runs/math/summary.md`. The second command reads the [affiliation sheet](examples/math-2026/reviewed.csv) and should produce [20 ranked rows](examples/math-2026/expected.csv) and 473 author–paper links. The archived institution names and report text are in Chinese. 香港中文大学 means Chinese University of Hong Kong. Start on August 1 instead with the second snapshot below. Its 40,388 papers yield 23 rows because of ties at the cutoff.
+Open `runs/math/summary.md` to read the ranking or `runs/math/author_ranking.csv` in a spreadsheet. The [math snapshot](examples/math-2026/README.md) covers September 1 through December 14, 2026. Expect [20 ranked rows](examples/math-2026/expected.csv) and 473 author–paper links. The reports and archived institution names are in Chinese.
+
+<details>
+<summary>Rank by name alone or reproduce the August-start math ranking</summary>
+
+Omit `--review` to rank by name alone. The second command starts on August 1 and produces 23 rows because of ties at the cutoff.
 
 ```bash
+python -m arxiv_rank rank examples/math-2026 --top 20 --out runs/names
 python -m arxiv_rank rank examples/math-2026-08 --review examples/math-2026-08/reviewed.csv --top 20 --out runs/aug
 ```
+
+</details>
 
 ## Build your own ranking
 
@@ -59,9 +54,11 @@ Omit `--pdf-cache cache/pdf` to generate just the sheet and open the `PDF` links
 
 ### 3. Match each author to their affiliation
 
-Open `review.csv` as UTF-8 and keep `arXiv ID` as text. Check author order, superscripts and affiliation addresses. Acknowledgments and correspondence addresses alone are insufficient evidence.
+**The tool extracts affiliation clues but cannot reliably match every author to an institution on its own.** For model-assisted batch matching, connect an external large language model (LLM) yourself. The tool has no built-in model client and never uploads PDFs.
 
-**This is the optional LLM step.** Give an external model the author and affiliation lines with superscripts intact. Ask for each author’s institution, supporting text and any uncertainties. Remove unnecessary personal details such as email addresses. Check suggestions against the paper before entering them, especially for shared names, multiple affiliations and authors near the cutoff.
+Give the model the author and affiliation lines with superscripts intact and email addresses removed. Ask for each match and its supporting text. Check the results against the PDF before filling in `review.csv`, or review the paper manually. Open the sheet as UTF-8 and keep `arXiv ID` as text.
+
+An OpenAI LLM helped generate the math affiliation sheets. They have had no independent human review. Reproducing the rankings reuses these labels.
 
 | Column | What to enter |
 | --- | --- |

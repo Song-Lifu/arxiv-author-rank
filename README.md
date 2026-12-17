@@ -6,32 +6,27 @@
 
 统计时，我们将**姓名和署名机构均相同**的作者视为同一人。
 
-## 什么时候需要大模型？
+## 一条命令生成数学作者 Top 20 排行榜
 
-**所有命令都可以不用大模型和 API Key。** 需要判断的是论文里哪个单位对应哪位作者。你可以自己读原文，也可以在这一步请外部大语言模型（LLM）协助。
-
-| 你想做什么 | 程序做什么 | 还需要做什么 |
-| --- | --- | --- |
-| 复现已有数学榜 | 读取书目和已标注的机构表，重新排名 | 无需联网或下载 PDF |
-| 查看新领域的署名榜 | 从 arXiv 获取元数据，按姓名排名 | 留意同名合并 |
-| 区分同名作者 | 筛选候选论文，可下载 PDF 并提取机构线索 | 人工或借助 LLM 核对署名，填表后重新排名 |
-
-仓库没有内置模型接口，也不会自动上传 PDF。**数学样例的机构表曾由 OpenAI 大模型结合脚本和 PDF 文本辅助生成，尚未经过独立人工复核。** 9 月起样例有 705/718（98.19%）个姓名与论文组合填有机构，8 月起为 825/838（98.45%）。这是标注覆盖率，归属准确率尚未测量。
-
-## 先离线复现，再比较两份榜单
-
-下载并解压仓库，或用 Git 克隆。进入仓库根目录，使用 Python 3.11 或更新版本。复现只用 Python 标准库。
+下载或克隆仓库后，在根目录用 Python 3.11 或更高版本运行以下命令。仓库已包含论文元数据和机构表，可直接离线复现。
 
 ```bash
-python -m arxiv_rank rank examples/math-2026 --top 20 --out runs/names
 python -m arxiv_rank rank examples/math-2026 --review examples/math-2026/reviewed.csv --top 20 --out runs/math
 ```
 
-对比 `runs/names/summary.md` 和 `runs/math/summary.md`。第二条命令多读了一份[机构表](examples/math-2026/reviewed.csv)，应得到 [20 行排名](examples/math-2026/expected.csv)和 473 条作者与论文的关联。想把起点前移到 8 月 1 日，可以复现另一份快照，共 40,388 篇论文，第 20 位有并列，显示 23 行。
+打开 `runs/math/summary.md` 查看排行榜，或用表格软件打开 `runs/math/author_ranking.csv`。这份[数学样例](examples/math-2026/README.md)涵盖 2026 年 9 月 1 日至 12 月 14 日，预期得到 [20 行排名](examples/math-2026/expected.csv)和 473 条作者与论文的关联。
+
+<details>
+<summary>只按姓名排名，或复现 8 月起的数学榜</summary>
+
+省略 `--review` 即可按姓名排名。第二条命令将起始日期提前到 8 月 1 日，因末位并列共显示 23 行。
 
 ```bash
+python -m arxiv_rank rank examples/math-2026 --top 20 --out runs/names
 python -m arxiv_rank rank examples/math-2026-08 --review examples/math-2026-08/reviewed.csv --top 20 --out runs/aug
 ```
+
+</details>
 
 ## 自己做一份排行榜
 
@@ -59,9 +54,11 @@ python -m arxiv_rank prepare runs/nlp --top 3 --pdf-cache cache/pdf --out runs/n
 
 ### 3. 核对作者与机构的对应关系
 
-用 UTF-8 打开 `review.csv`，把 `arXiv ID` 列保留为文本。按作者顺序、上标和单位地址核对，避免将致谢或通讯地址直接当作署名单位。
+**程序能提取机构线索，但作者与机构的匹配仍需核对。** 要让模型批量匹配作者与机构，请自行接入外部大模型（LLM）。项目未内置模型接口，也不会自动上传 PDF。
 
-**可选的 LLM 辅助就在这里。** 可以把保留上标的作者和单位片段交给外部模型，要求它逐人列出对应单位、原文依据和不确定项。去掉无关邮箱等个人信息。对照原文检查模型建议后再填表，尤其留意同名、多单位和入围线附近的记录。
+将去掉邮箱、保留上标的作者和单位原文交给模型，请它逐人列出对应机构和依据。对照 PDF 核实后填入 `review.csv`，也可以直接人工核对。用 UTF-8 打开表格，将 `arXiv ID` 保留为文本。
+
+数学样例的机构表由 OpenAI 大模型辅助生成，尚未经过独立人工复核。复现时直接读取已有标注。
 
 | 列 | 填写方式 |
 | --- | --- |
