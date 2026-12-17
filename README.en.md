@@ -4,16 +4,7 @@
 
 **Who posted the most arXiv preprints in your field during a given period?** Generate a Top N author ranking, compare solo papers, subject categories and monthly counts, and follow each entry back to the papers behind it.
 
-## Why check each author's affiliation?
-
-In the [September 1 to December 14, 2026 math snapshot](examples/math-2026/README.md), the same 33,374 papers produce two different leaders.
-
-| How we group papers | What happens to the ranking |
-| --- | --- |
-| By name alone | Lei Zhang leads with 51 papers, followed by Juncheng Wei with 50. |
-| By name and affiliation on each paper | Juncheng Wei (Chinese University of Hong Kong) leads with 50. The Lei Zhang papers split across several groups, including University of Florida (17) and Peking University (11). |
-
-The tool first identifies potential leaders by name. It then uses **name + affiliation on the paper** to distinguish authors who share a name. The ranking measures authors’ preprint counts. Affiliation helps identify the author. Two people at the same institution can still share a name, and one person who moves can appear in multiple groups. These counts say nothing about research quality.
+We treat authors with **the same name and affiliation** as one person in the ranking.
 
 ## Where does an LLM help?
 
