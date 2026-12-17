@@ -1,12 +1,11 @@
-"""CSV and Markdown exports for both ranking modes."""
+"""CSV and Markdown exports for rankings by author and institution."""
 
 import csv
 import json
 from collections import Counter
 from datetime import date, timedelta
 
-from .papers import categories
-from .stats import analyze
+from .papers import categories, key
 
 
 def write(path, header, rows):
@@ -42,9 +41,9 @@ def months(meta):
     )
 
 
-def export(out, index, meta, rows, details, *, institution=False, notes=""):
+def export(out, index, meta, rows, details, *, notes):
     out.mkdir(exist_ok=True, parents=True)
-    labels = ["Rank", "Author"] + (["Institution"] if institution else [])
+    labels = ["Rank", "Author", "Institution"]
     header = labels + [
         "Paper Count",
         "Fractional Count",
@@ -66,8 +65,9 @@ def export(out, index, meta, rows, details, *, institution=False, notes=""):
             "Primary Category",
             "All Categories",
             "arXiv URL",
-        ]
-        + (["Evidence PDF", "Fraction"] if institution else ["Fraction", "Version"]),
+            "Evidence PDF",
+            "Fraction",
+        ],
         details,
     )
     mc = Counter(p.date.strftime("%Y-%m") for p in index.values())
@@ -75,13 +75,11 @@ def export(out, index, meta, rows, details, *, institution=False, notes=""):
         c for p in index.values() for c in categories(p, meta["cat"], meta["aliases"])
     )
     names = Counter()
-    from .papers import key
 
     for p in index.values():
         names.update(set(map(key, p.authors)))
-    mode = "姓名＋署名机构" if institution else "规范化署名"
     last = max((p.date.isoformat() for p in index.values()), default="—")
-    text = f"""# arXiv · {mode}
+    text = f"""# arXiv · 姓名＋署名机构
 
 {meta["start"]} 至 {meta["end"]}，按 UTC 首次提交日，含首尾。分类 {", ".join(meta["cat"])}，扩展别名 {meta["aliases"]}，关键词 {meta["keyword"]}。
 
@@ -105,22 +103,3 @@ def export(out, index, meta, rows, details, *, institution=False, notes=""):
 """
     (out / "summary.md").write_text(text, encoding="utf8")
     print(text.split("## 全部入选论文")[0])
-
-
-def by_name(out, index, meta, n):
-    rows, details, audit, _ = analyze(
-        index.values(), meta["cat"], meta["aliases"], months(meta), n
-    )
-    export(out, index, meta, rows, details)
-    write(
-        out / "identity_audit.csv",
-        [
-            "Author",
-            "Spellings",
-            "Coauthored component sizes",
-            "Frequent collaborators",
-            "Category counts",
-            "Possible variants sharing collaborator",
-        ],
-        audit,
-    )

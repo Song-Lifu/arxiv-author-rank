@@ -169,4 +169,4 @@ def by_institution(out, index, meta, n, review):
             )
         if any(v >= cutoff for v in pending.values()):
             notes += "\n\n部分姓名仅凭未知记录就可能形成新的入榜组合。"
-    export(out, index, meta, rows, details, institution=True, notes=notes)
+    export(out, index, meta, rows, details, notes=notes)

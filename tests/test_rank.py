@@ -1,10 +1,17 @@
+import csv
+import io
 import unittest
+from contextlib import redirect_stdout
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from fractions import Fraction
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from arxiv_rank.institution import by_institution
 from arxiv_rank.papers import Paper, categories, insert, key, matches
-from arxiv_rank.stats import analyze, credit, group, top
+from arxiv_rank.report import write
+from arxiv_rank.stats import group, top
 
 
 class TestRank(unittest.TestCase):
@@ -42,22 +49,37 @@ class TestRank(unittest.TestCase):
 
     def test_counts(self):
         ps = [self.p, replace(self.p, id="2", authors=("E\u0301VA  li",))]
-        rows, details, _, hist = analyze(ps, ["math.*"], False, ["2026-09"], 2)
-        self.assertEqual(
-            rows[0][2:8], [2, "1.333333", 1, "1.000", "math.AP, math.DG", 2]
+        meta = dict(
+            start="2026-09-01", end="2026-09-30", cat=["math.*"],
+            aliases=False, keyword=[], checks=[],
         )
-        self.assertEqual([r[0] for r in rows], [1, 2, 2])
+        with TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
+            out = Path(tmp)
+            review = out / "review.csv"
+            write(
+                review,
+                ["Author", "Institution", "arXiv ID", "Version", "Evidence version", "PDF"],
+                [[a, "University A", p.id, 1, 1, ""] for p in ps for a in p.authors],
+            )
+            by_institution(out, {p.id: p for p in ps}, meta, 2, review)
+            with (out / "author_ranking.csv").open(encoding="utf-8-sig") as f:
+                rows = list(csv.reader(f))[1:]
+            with (out / "top_authors_papers.csv").open(encoding="utf-8-sig") as f:
+                details = list(csv.DictReader(f))
+        self.assertEqual(
+            rows[0][2:9],
+            ["University A", "2", "1.333333", "1", "1.000", "math.AP, math.DG", "2"],
+        )
+        self.assertEqual([r[0] for r in rows], ["1", "2", "2"])
         self.assertEqual(len(details), 4)
-        self.assertEqual(hist, {1: 2, 2: 1})
-        self.assertEqual(sum(credit(k, self.p) for k in group(ps)[0]), 1)
-        self.assertEqual(credit("b", self.p), Fraction(1, 3))
+        shares = [Fraction(r["Fraction"]) for r in details if r["arXiv ID"] == self.p.id]
+        self.assertEqual(shares, [Fraction(1, 3)] * 3)
 
     def test_identity(self):
         self.assertNotEqual(key("Éva Li"), key("Eva Li"))
         self.assertNotEqual(key("E. Li"), key("Eva Li"))
         p = replace(self.p, authors=("A", "a", "C"))
         self.assertEqual(len(group([p])[0]["a"]), 1)
-        self.assertEqual(credit("a", p), Fraction(2, 3))
 
     def test_alias(self):
         p = replace(self.p, cats=("cs.IT", "math-ph"))

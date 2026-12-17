@@ -77,14 +77,3 @@ def categories(p, patterns, aliases):
 
 def key(name):
     return " ".join(unicodedata.normalize("NFC", name).casefold().split())
-
-
-def candidates(name):
-    # Only for inspection. Never used as an identity key.
-    plain = "".join(
-        c
-        for c in unicodedata.normalize("NFD", key(name))
-        if not unicodedata.combining(c)
-    )
-    parts = re.findall(r"[^\W_]+", plain)
-    return (parts[0][0], parts[-1]) if parts else ("", plain)

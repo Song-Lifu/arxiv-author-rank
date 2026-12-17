@@ -7,7 +7,6 @@ from pathlib import Path
 
 from .institution import by_institution
 from .query import collect
-from .report import by_name
 from .review import prepare
 from .snapshot import load, save
 
@@ -21,10 +20,10 @@ def positive(s):
 
 def main():
     parser = ArgumentParser(
-        prog="arxiv-rank", description="Reproducible arXiv author rankings"
+        prog="arxiv-rank", description="Rank arXiv authors by name and institution"
     )
     commands = parser.add_subparsers(dest="action", required=True)
-    fetch = commands.add_parser("fetch", help="Query arXiv and export a name ranking")
+    fetch = commands.add_parser("fetch", help="Save an arXiv metadata snapshot")
     fetch.add_argument(
         "--cat", nargs="+", required=True, help="OR categories, e.g. cs.CL cs.LG"
     )
@@ -41,7 +40,7 @@ def main():
     )
     fetch.add_argument("--cache", type=Path, default=Path("cache"))
     rank = commands.add_parser(
-        "rank", help="Recompute offline, by name or by name plus institution"
+        "rank", help="Rank authors by name and reviewed institution"
     )
     prep = commands.add_parser("prepare", help="Prepare an affiliation review sheet")
     prep.add_argument(
@@ -59,10 +58,10 @@ def main():
         p.add_argument(
             "--review",
             type=Path,
+            required=p is rank,
             help="CSV of reviewed name and institution assignments",
         )
-    for p in [rank, fetch]:
-        p.add_argument("--top", type=positive, default=20)
+    rank.add_argument("--top", type=positive, default=20)
     for p in [rank, fetch, prep]:
         p.add_argument("--out", type=Path, required=True)
     a = parser.parse_args()
@@ -74,7 +73,7 @@ def main():
                 parser.error("Invalid category or date range")
             if (a.out / "snapshot.json").exists():
                 parser.error(
-                    "Snapshot already exists. Use rank or choose a fresh --out."
+                    "Snapshot already exists. Use prepare or choose a fresh --out."
                 )
             papers, checks, pages = collect(a)
             meta = dict(
@@ -87,15 +86,13 @@ def main():
                 pages=pages,
             )
             save(a.out, papers, meta)
-            by_name(a.out, {p.id: p for p in papers}, meta, a.top)
+            print(f"Saved {len(papers)} papers to {a.out}. Next, run prepare.")
         else:
             index, meta = load(a.snapshot)
             if a.action == "prepare":
                 prepare(index, a.out, a.min_count, a.review, a.pdf_cache, top_n=a.top)
-            elif a.review:
-                by_institution(a.out, index, meta, a.top, a.review)
             else:
-                by_name(a.out, index, meta, a.top)
+                by_institution(a.out, index, meta, a.top, a.review)
     except (KeyError, ValueError, OSError) as e:
         parser.error(str(e))
 

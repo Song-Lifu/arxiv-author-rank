@@ -2,10 +2,12 @@ import csv
 import hashlib
 import io
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+from arxiv_rank.__main__ import main
 from arxiv_rank.institution import by_institution
 from arxiv_rank.review import prepare
 from arxiv_rank.snapshot import load, save
@@ -22,6 +24,32 @@ class Workflow(unittest.TestCase):
         work = TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.out = Path(work.name)
+
+    def test_rank_requires_review(self):
+        args = ["arxiv-rank", "rank", str(EXAMPLE), "--out", str(self.out)]
+        with patch("sys.argv", args), redirect_stderr(io.StringIO()) as err:
+            with self.assertRaises(SystemExit) as exc:
+                main()
+        self.assertEqual(exc.exception.code, 2)
+        self.assertIn("--review", err.getvalue())
+        self.assertFalse(list(self.out.iterdir()))
+
+    def test_fetch_only_saves_snapshot(self):
+        args = [
+            "arxiv-rank", "fetch", "--cat", "math.*", "--start", "2026-09-01",
+            "--end", "2026-12-14", "--out", str(self.out),
+        ]
+        paper = next(iter(self.index.values()))
+        with (
+            patch("sys.argv", args),
+            patch("arxiv_rank.__main__.collect", return_value=([paper], [], [])),
+            redirect_stdout(io.StringIO()),
+        ):
+            main()
+        self.assertEqual(set(load(self.out)[0]), {paper.id})
+        self.assertEqual(
+            {p.name for p in self.out.iterdir()}, {"snapshot.json", "papers.jsonl.gz"}
+        )
 
     def test_reproduce(self):
         with redirect_stdout(io.StringIO()):

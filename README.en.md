@@ -17,12 +17,11 @@ python -m arxiv_rank rank examples/math-2026 --review examples/math-2026/reviewe
 Open `runs/math/summary.md` to read the ranking or `runs/math/author_ranking.csv` in a spreadsheet. The [math snapshot](examples/math-2026/README.md) covers September 1 through December 14, 2026. Expect [20 ranked rows](examples/math-2026/expected.csv) and 473 author–paper links. The reports and archived institution names are in Chinese.
 
 <details>
-<summary>Rank by name alone or reproduce the August-start math ranking</summary>
+<summary>Reproduce the August-start math ranking</summary>
 
-Omit `--review` to rank by name alone. The second command starts on August 1 and produces 23 rows because of ties at the cutoff.
+The ranking starts on August 1 and includes 23 rows because of ties at the cutoff.
 
 ```bash
-python -m arxiv_rank rank examples/math-2026 --top 20 --out runs/names
 python -m arxiv_rank rank examples/math-2026-08 --review examples/math-2026-08/reviewed.csv --top 20 --out runs/aug
 ```
 
@@ -30,12 +29,12 @@ python -m arxiv_rank rank examples/math-2026-08 --review examples/math-2026-08/r
 
 ## Build your own ranking
 
-### 1. Choose a field and dates
+### 1. Choose a field and dates and fetch metadata
 
-This query ranks the top three names for one day in computational linguistics. Open `runs/nlp/summary.md`. If a name ranking is enough, you can stop here.
+Save one day of computational linguistics metadata to `runs/nlp/`. After reviewing affiliations, generate the author ranking in step 4.
 
 ```bash
-python -m arxiv_rank fetch --cat cs.CL --start 2026-09-01 --end 2026-09-01 --top 3 --out runs/nlp
+python -m arxiv_rank fetch --cat cs.CL --start 2026-09-01 --end 2026-09-01 --out runs/nlp
 ```
 
 Choose any [arXiv category](https://arxiv.org/category_taxonomy), such as `--cat 'math.*'`. Multiple codes such as `--cat cs.LG math.OC` form a union. Add `--aliases` to include cs.IT and math-ph in a math query. Repeat `--keyword` to require every term somewhere in the title or abstract. Matching uses case-insensitive substrings.
@@ -48,7 +47,7 @@ arXiv metadata usually lists authors in order, but affiliations are often missin
 python -m arxiv_rank prepare runs/nlp --top 3 --pdf-cache cache/pdf --out runs/nlp-review
 ```
 
-The tool starts at the name ranking cutoff, includes ties and deduplicates papers by ID. It caches PDFs and text in `cache/pdf/`, runs `pdftotext -layout` and searches the first two and last three pages for affiliation keywords. The `Hints` column in `runs/nlp-review/review.csv` contains text clues. The software leaves the affiliation assignment to you.
+The tool uses the target rank and byline frequencies to select candidates, includes ties and deduplicates papers by ID. It caches PDFs and text in `cache/pdf/`, runs `pdftotext -layout` and searches the first two and last three pages for affiliation keywords. The `Hints` column in `runs/nlp-review/review.csv` contains text clues. The software leaves the affiliation assignment to you.
 
 Omit `--pdf-cache cache/pdf` to generate just the sheet and open the `PDF` links yourself. Inspect the original if downloading fails, the paper is scanned or the layout is garbled. There is no built-in OCR. An older version can supply evidence if the byline clearly matches the author. Record the actual `Evidence version` and `PDF` link.
 
@@ -66,7 +65,7 @@ An OpenAI LLM helped generate the math affiliation sheets. They have had no inde
 | `Status` | Leave unreviewed rows `pending`. Mark processed rows `checked`. If still uncertain after inspection, leave the institution blank and mark `checked`. |
 | `Review method` | Use `manual` for human review or `ai-assisted` for model assistance. `checked` only means processed. |
 
-### 4. Rerank by name and affiliation
+### 4. Generate the author ranking with the review sheet
 
 ```bash
 python -m arxiv_rank rank runs/nlp --review runs/nlp-review/review.csv --top 3 --out runs/nlp-ranked
@@ -87,19 +86,18 @@ You can reuse processed rows across time windows when normalized name, paper ID 
 | `summary.md` | Ranking, monthly and category breakdowns, data checks |
 | `author_ranking.csv` | Top N with ties, solo papers, average coauthors, fractional and monthly counts |
 | `top_authors_papers.csv` | Each ranked author's papers, first submission dates, categories, links and credits |
-| `identity_audit.csv` | Name variants and coauthor clues for the name ranking |
 | `all_pairs.csv`, `unknown.csv` | Name and institution pairs, upper bounds including unresolved papers and unknown affiliations |
 | `snapshot.json`, `papers.jsonl.gz` | Query settings, pagination checks, checksums and compact metadata |
 
 - Dates include both endpoints in UTC and use first submission. Authors, titles and categories reflect the version visible at query time. Cross-listings count. Each paper ID counts once across versions and categories. Announcement delays limit snapshots to papers indexed at collection time.
 - Names use Unicode NFC, case folding and normalized whitespace. Accents and initials are retained. Initials and full names stay separate. Whole paper counts determine rank, including all ties at the cutoff. Average coauthors is the mean of author count minus one across papers.
-- Each of n author positions earns 1/n. The name ranking adds the shares of identical names on one paper while counting the paper once. Each name and institution pair gets one paper and 1/n credit per paper. Adding across affiliations can double-count papers.
+- On a paper with n authors, each confirmed name and institution pair earns one paper and 1/n fractional credit. Adding across affiliations can double-count papers.
 
 ## Caching, limits and development
 
 The [arXiv Atom API](https://info.arxiv.org/help/api/user-manual.html) is queried by week with up to 1,500 results per page. At 30,000 results the tool splits by day and stops if a day still reaches the limit. It rechecks shard boundaries, pagination, duplicates, categories, dates and totals. Requests run serially at least 3.2 seconds apart with backoff on failure. Avoid concurrent fetches. PDF downloads pause between batches of up to four papers following [arXiv guidance](https://info.arxiv.org/help/bulk_data.html#play-nice).
 
-Rerun `fetch` after interruption to reuse cached responses. Use `rank` offline on a saved snapshot. To refresh the index, change both paths, for example `--cache cache/refresh --out runs/refresh`. Check historical categories separately. Long periods can be inspected year by year to reduce memory use.
+Rerun `fetch` after interruption to reuse cached responses. Use `rank` with a saved snapshot and a required `--review` sheet to rerun offline. To refresh the index, change both paths, for example `--cache cache/refresh --out runs/refresh`. Check historical categories separately. Long periods can be inspected year by year to reduce memory use.
 
 Optionally install with `python -m pip install .` to use `arxiv-rank` in place of `python -m arxiv_rank`. Run help and offline tests with the following commands.
 
